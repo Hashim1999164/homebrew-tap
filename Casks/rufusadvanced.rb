@@ -2,10 +2,10 @@ cask "rufusadvanced" do
   version "1.2.2"
   sha256 "eb9eca0e1324c085778e9a8816ab27d3e5994ae82b492d13afd09eb1741a5f73"
 
-  url "https://github.com/Hashim1999164/RufusAdvanced/releases/download/v#{version}/RufusAdvanced-#{version}-macOS.dmg"
-  name "RufusAdvanced"
-  desc "Bootable USB drive creator with every Rufus option"
-  homepage "https://github.com/Hashim1999164/RufusAdvanced"
+  url "https://github.com/Hashim1999164/rufusForMac/releases/download/v#{version}/RufusAdvanced-#{version}-macOS.dmg"
+  name "rufusForMac"
+  desc "Simple Rufus for Mac with built-in NTFS, OS downloads, and full Rufus options"
+  homepage "https://github.com/Hashim1999164/rufusForMac"
 
   livecheck do
     url :url
