@@ -1,8 +1,8 @@
 cask "rufusadvanced" do
-  version "1.2.2"
-  sha256 "eb9eca0e1324c085778e9a8816ab27d3e5994ae82b492d13afd09eb1741a5f73"
+  version "1.3.0"
+  sha256 "5060ff07a7f2fddeb115c97abde41c53bdc3161e868eb33128b18b60f687cb96"
 
-  url "https://github.com/Hashim1999164/rufusForMac/releases/download/v#{version}/RufusAdvanced-#{version}-macOS.dmg"
+  url "https://github.com/Hashim1999164/rufusForMac/releases/download/v#{version}/rufusForMac-#{version}-macOS.dmg"
   name "rufusForMac"
   desc "Simple Rufus for Mac with built-in NTFS, OS downloads, and full Rufus options"
   homepage "https://github.com/Hashim1999164/rufusForMac"
@@ -14,13 +14,13 @@ cask "rufusadvanced" do
 
   depends_on macos: :ventura
 
-  app "RufusAdvanced.app"
-  binary "#{appdir}/RufusAdvanced.app/Contents/MacOS/rufusadv-helper", target: "rufusadv"
+  app "rufusForMac.app"
+  binary "#{appdir}/rufusForMac.app/Contents/MacOS/rufusadv-helper", target: "rufusadv"
 
   # The app is ad-hoc signed, not notarized: clear the download quarantine so it opens normally.
   postflight_steps do
     run "/usr/bin/xattr",
-        args:         ["-dr", "com.apple.quarantine", "{{appdir}}/RufusAdvanced.app"],
+        args:         ["-dr", "com.apple.quarantine", "{{appdir}}/rufusForMac.app"],
         must_succeed: false
   end
 
@@ -32,7 +32,7 @@ cask "rufusadvanced" do
   ]
 
   caveats <<~EOS
-    RufusAdvanced asks for your password when it writes to a drive (Apple's authopen).
+    rufusForMac asks for your password when it writes to a drive (Apple's authopen).
     Downloaded images are kept in ~/Downloads/RufusAdvanced unless you choose another folder.
     Command line: rufusadv help
   EOS
